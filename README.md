@@ -20,6 +20,7 @@
 | [08. 월간 계획](docs/08-monthly-plan.md) | 매달 점검 루틴과 월별 계획·결과 |
 | [09. 채점표](docs/09-scorecard.md) | 독립 세션의 연습 채점과 채점 기준 |
 | [10. 모델 평가](docs/10-model-eval.md) | Haiku·Sonnet·Opus 비교와 프롬프트 개선 실험 |
+| [11. 금요일 실험 계획](docs/11-friday-experiments.md) | 본대회 구성을 고르기 위한 실험 5개와 합격 기준 |
 
 ## 빠른 시작
 
