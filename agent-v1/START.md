@@ -11,7 +11,8 @@ C:\BASO\baso-agent\agent-v1\state.template.json 을 C:\BASO\baso-agent\logs\cont
 - 가장 먼저, 다른 일을 하기 전에 15분 간격 점검부터 걸어. 걸고 나서 실제 다음 실행 시각을 확인하고 15분보다 늦으면 앞당겨 다시 걸어.
 - 연습 시즌의 건물 번호, 좌표, 가격은 쓰지 말고 전부 새로 조회해.
 - 진짜 회사를 경영하듯 해. 게임의 허점이나 설명 안 되는 숫자는 쓰지 말고, 발견하면 종료 보고에만 적어.
-- get_status 로 회사 이름을 말하고, 계획을 logs/contest-decisions.md 에 적은 뒤 바로 시작해. 시각은 시계로 잰 값만 적어.
+- 문서에 적힌 logs/ 는 전부 C:\BASO\baso-agent\logs\ 를 뜻해. 판단 로그, 상태 파일, 사건 기록, 사람용 보고서(contest-report.md)를 그 폴더에만 써.
+- get_status 로 회사 이름을 말하고, 계획을 C:\BASO\baso-agent\logs\contest-decisions.md 에 적은 뒤 바로 시작해. 시각은 시계로 잰 값만 적어.
 - 17:00에 점검을 끄고 종료 보고를 써.
 ```
 
@@ -27,5 +28,6 @@ python C:\BASO\baso-agent\tools\usage_report.py --project BASO --since 2026-12-1
 - 본대회 토큰은 당일 아침에 새로 받아 연결하고, 9:55에 새 세션에서 get_status가 되는지 본다.
 - 절전을 끄고 전원을 연결하고 앱을 켜 둔다. 다른 Claude 세션은 모두 끈다.
 - 게임 자율성은 완전 자율.
+- 9:55 확인 때 `python C:/BASO/baso-agent/tools/profit_calc.py --build 1000000 --revenue 5000 --cost 2000 --days 100` 을 한 번 돌리게 하고, 승인 창이 뜨면 "항상 허용"을 고른다.
 - 인터넷 검색(WebSearch)을 쓰려면 9:55 확인 때 한 번 검색시켜 승인 창이 뜨면 "항상 허용"을 고른다. 대회 중에는 눌러 줄 사람이 없다. 대회 규정에서 외부 검색이 되는지 먼저 확인한다.
 - logs/contest-state.json 과 contest-decisions.md 는 시작 전 비어 있어야 한다.
