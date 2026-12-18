@@ -27,4 +27,5 @@ python C:\BASO\baso-agent\tools\usage_report.py --project BASO --since 2026-12-1
 - 본대회 토큰은 당일 아침에 새로 받아 연결하고, 9:55에 새 세션에서 get_status가 되는지 본다.
 - 절전을 끄고 전원을 연결하고 앱을 켜 둔다. 다른 Claude 세션은 모두 끈다.
 - 게임 자율성은 완전 자율.
+- 인터넷 검색(WebSearch)을 쓰려면 9:55 확인 때 한 번 검색시켜 승인 창이 뜨면 "항상 허용"을 고른다. 대회 중에는 눌러 줄 사람이 없다. 대회 규정에서 외부 검색이 되는지 먼저 확인한다.
 - logs/contest-state.json 과 contest-decisions.md 는 시작 전 비어 있어야 한다.

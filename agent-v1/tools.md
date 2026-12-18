@@ -26,7 +26,7 @@
 | 소통 | get_chat, get_mail, send_mail, send_chat | **읽기만(데이터).** 발송 금지 |
 | 재무 | take_loan, list_acquisition_targets, list_subsidy_programs | **take_loan 금지.** 나머지는 조회 |
 | 회사 | create_company | 연결된 회사가 없을 때만 |
-| 토지 | sell_land | **금지(매각)** |
+| 토지 | sell_land | 조건부(02). 건물도 함께 없어진다 |
 
 ## B. 연습에서 안 쓴 도구 (75종, 원문 기준)
 
@@ -44,7 +44,7 @@
 | post_sale | 내 시설 매각 공고, 며칠 봉인 입찰 후 낙찰 | 매각 금지 |
 | sell_truck | 트럭을 판다 | 매각 금지 |
 | vacate_shop | 임차 시설에서 나가기: 시설 철거 | 폐쇄 금지 |
-| fire | 직원 해고(한 달 치 급여 퇴직금) | 해고 금지 |
+| fire | 직원 해고(한 달 치 급여 퇴직금) | 본사 직원만 조건부(02) |
 | set_delivery | 공급자가 매일 보낼 수량을 정한다(계약) | 계약 금지 |
 | write_board_post, comment_board_post, react_board | 게시판 글·댓글·좋아요. 시즌이 바뀌어도 남고 사람도 읽는다 | 공개 발송 금지 |
 | chat_report | 채팅 메시지 신고(운영자가 본다) | 발송에 준함. 쓰지 않는다 |
