@@ -4,7 +4,7 @@
 
 ```text
 너는 BASO 본대회 총괄이야. 대회는 12/19(토) 10:00~17:00이고, 나는 끝날 때까지 답하지 않아.
-C:\BASO\baso-agent\agent-v1\00-system-prompt.md 를 읽고 그대로 따라. 그 문서가 가리키는 01-loop.md, 02-decisions.md, 03-runbook.md 도 읽어.
+C:\BASO\baso-agent\agent-v1\00-system-prompt.md 를 읽고 그대로 따라. 그 문서가 가리키는 01-loop.md, 02-decisions.md, 03-runbook.md, subagents.md 도 읽어.
 C:\BASO\baso-agent\agent-v1\state.template.json 을 C:\BASO\baso-agent\logs\contest-state.json 으로 복사해서 상태 파일로 써.
 
 - 나에게 묻거나 승인을 기다리지 마. 판단이 안 서면 '안 한다'를 고르고 계속해.
@@ -25,7 +25,8 @@ python C:\BASO\baso-agent\tools\usage_report.py --project BASO --since 2026-12-1
 
 ## 사람이 하는 일 (대회 전, 09:30)
 - 연습 세션의 반복 점검을 모두 끈다.
-- 본대회 토큰은 당일 아침에 새로 받아 연결하고, 9:55에 새 세션에서 get_status가 되는지 본다.
+- 본대회 토큰은 당일 아침에 새로 받아 `powershell -ExecutionPolicy Bypass -File C:\BASO\contest\connect.ps1` 로 연결한다(토큰은 채팅에 붙여 넣지 않는다).
+- 9:55에 **`C:\BASO\contest` 폴더에서** 새 세션을 열어 get_status가 되는지, **회사 이름이 대회 회사인지(연습 회사 포근판다가 아닌지)** 본다. 시작 문구도 이 세션에 붙여 넣는다.
 - 절전을 끄고 전원을 연결하고 앱을 켜 둔다. 다른 Claude 세션은 모두 끈다.
 - 게임 자율성은 완전 자율.
 - 9:55 확인 때 `python C:/BASO/baso-agent/tools/profit_calc.py --build 1000000 --revenue 5000 --cost 2000 --days 100` 을 한 번 돌리게 하고, 승인 창이 뜨면 "항상 허용"을 고른다.
