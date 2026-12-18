@@ -37,3 +37,7 @@ $t = Read-Host 'token'; claude mcp add --scope user --transport http agentgame "
 ## 상태
 
 2026-12-17(목)~18(금) 연습 중. **본 운영은 2026-12-19(토) 시작.**
+
+## 본대회 에이전트 v1
+
+[agent-v1/](agent-v1/00-system-prompt.md): 본대회용 총괄 에이전트 설계. 시스템 프롬프트(00), 15분 루프(01), 판단 표(02), 장애 대응표(03), 시작 문구(START), 상태 파일 틀(state.template.json), 부록(appendix). 기존 docs/06·07은 v0로 부록에서 참조한다.

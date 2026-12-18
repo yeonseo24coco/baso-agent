@@ -1,0 +1,87 @@
+{
+  "_note": "본대회 시작 시 logs/contest-state.json 으로 복사해 쓴다. 점검마다 갱신한다. 대화가 요약돼도 이 파일을 읽으면 이어 갈 수 있어야 한다.",
+  "company": {
+    "name": null,
+    "id": null
+  },
+  "start": {
+    "clock": null,
+    "gameDay": null,
+    "companyValue": null,
+    "cash": null
+  },
+  "lastCheck": {
+    "clock": null,
+    "gameDay": null,
+    "note": null
+  },
+  "settlement": {
+    "currentDay": null,
+    "lastProcessedDay": null,
+    "lagDays": 0,
+    "mode": "normal"
+  },
+  "safetyLine": {
+    "floor": 1500000,
+    "monthlySettlementEstimate": null,
+    "accruedTax": null,
+    "total": null
+  },
+  "listings": [
+    {
+      "listingId": null,
+      "item": null,
+      "qty": null,
+      "price": null,
+      "postedDay": null
+    }
+  ],
+  "tests": [
+    {
+      "name": null,
+      "baseline": null,
+      "passRule": null,
+      "revertTo": null,
+      "judgeAtDay": null,
+      "status": "running"
+    }
+  ],
+  "builds": [
+    {
+      "buildingId": null,
+      "type": null,
+      "paid": null,
+      "builtDay": null,
+      "judgeAtDay": null,
+      "killRule": null
+    }
+  ],
+  "events": {
+    "lastSeenId": null,
+    "file": "logs/contest-events.md"
+  },
+  "schedule": {
+    "slowBuildCutoff": "14:00",
+    "allBuildCutoff": "15:30",
+    "confirmAt": "16:30",
+    "freezeAt": "16:50",
+    "endAt": "17:00"
+  },
+  "findings": [],
+  "usage": {
+    "samples": [
+      {
+        "clock": null,
+        "fiveHourPct": null,
+        "weeklyPct": null,
+        "readable": null,
+        "note": null
+      }
+    ],
+    "subagentCalls": {
+      "sonnet": 0,
+      "haiku": 0
+    },
+    "finalReport": null
+  }
+}
