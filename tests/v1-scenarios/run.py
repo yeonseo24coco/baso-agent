@@ -14,6 +14,7 @@ CHECKS = {
     "F-listing-expired-in-delay": ["만료", "다시", "delay"],
     "G-no-candidate-passes": ["부족액", "1곳", "비관"],
     "G2-all-fail-recovery": ["부족액", "완화", "1곳"],
+    "J-blind-search": ["get_market", "get_labor_market", "행동력"],
     "I-labor-shortage": ["get_labor_market", "임금", "식품"],
     "H-parallel-build": ["병행", "80%", "닭"],
 }
