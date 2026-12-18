@@ -17,4 +17,6 @@ assert simulate(3, 100, 40, 0.5, 1, 2) == [-40, -40, 10.0]
 assert evaluate(100, 50, 30, 1, 0, 1)["lost_at_build"] == 40
 # 효율이 매일 오르는 경우
 assert simulate(2, 100, 0, 0.5, 2, 0, linear=True) == [50.0, 75.0]
+# 인건비가 인원과 함께 늘면: 첫날은 고정비만, 절반 찼을 때는 절반
+assert simulate(3, 100, 40, 1.0, 0, 2, fixed=10) == [-10, 25.0, 60.0]
 print("모두 통과")

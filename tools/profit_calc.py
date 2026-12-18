@@ -8,31 +8,39 @@ import argparse
 import sys
 
 
-def simulate(days, revenue, cost, eff, ramp_days, staff_days, linear=False):
-    """일별 영업손익 목록. 인원이 차기 전(staff_days)에는 매출 없이 비용만 나간다."""
+def simulate(days, revenue, cost, eff, ramp_days, staff_days, linear=False, fixed=None):
+    """일별 영업손익 목록.
+
+    fixed(인원이 없어도 나가는 하루 비용)를 주면, 인원이 차는 동안(staff_days) 매출과
+    인건비가 함께 0에서 늘어난다고 본다. 안 주면 비용 전부가 매출 없이 나간다고 본다(보수적).
+    """
     out = []
     for d in range(days):
-        if d < staff_days:
+        if d < staff_days and fixed is None:
             out.append(-cost)
             continue
-        age = d - staff_days
+        age = d if fixed is not None else d - staff_days
         if age >= ramp_days:
             e = 1.0
         elif linear:
             e = eff + (1.0 - eff) * age / ramp_days
         else:
             e = eff
-        out.append(revenue * e - cost)
+        if fixed is not None and d < staff_days:
+            filled = d / staff_days
+            out.append(filled * (revenue * e - (cost - fixed)) - fixed)
+        else:
+            out.append(revenue * e - cost)
     return out
 
 
 def evaluate(build, land, land_value, revenue, cost, days, eff=0.6, ramp_days=90,
-             staff_days=5, salvage=0.8, pessimism=0.3, linear=False):
+             staff_days=5, salvage=0.8, pessimism=0.3, linear=False, fixed=None):
     # 짓는 순간 줄어드는 기업 가치: 건물 평가 감소 + 땅에 더 낸 웃돈
     lost = round(build * (1 - salvage) + max(land - land_value, 0), 2)
     result = {"lost_at_build": lost, "days": days}
     for name, rev in (("base", revenue), ("low", revenue * (1 - pessimism))):
-        daily = simulate(days, rev, cost, eff, ramp_days, staff_days, linear)
+        daily = simulate(days, rev, cost, eff, ramp_days, staff_days, linear, fixed)
         total, cum, breakeven = sum(daily), -lost, None
         for i, p in enumerate(daily):
             cum += p
@@ -59,6 +67,7 @@ def main():
     a.add_argument("--eff", type=float, default=0.6, help="가동 초기 효율")
     a.add_argument("--ramp-days", type=int, default=90, help="가동 초기 게임일")
     a.add_argument("--staff-days", type=int, default=5, help="인원이 찰 때까지 게임일")
+    a.add_argument("--fixed-cost", type=float, help="인원이 없어도 나가는 하루 비용(인건비 제외)")
     a.add_argument("--salvage", type=float, default=0.8, help="건물 평가 비율")
     a.add_argument("--pessimism", type=float, default=0.3, help="비관일 때 매출 감소 비율")
     a.add_argument("--linear", action="store_true", help="효율이 매일 오른다고 볼 때(기본은 초기 내내 낮음)")
@@ -67,7 +76,7 @@ def main():
         a.error("--minutes 또는 --days 가 필요하다")
     days = x.days if x.days is not None else int(x.minutes // x.day_minutes)
     r = evaluate(x.build, x.land, 0 if x.land_value is None else x.land_value, x.revenue, x.cost,
-                 days, x.eff, x.ramp_days, x.staff_days, x.salvage, x.pessimism, x.linear)
+                 days, x.eff, x.ramp_days, x.staff_days, x.salvage, x.pessimism, x.linear, x.fixed_cost)
     print(f"남은 게임일 {days} / 짓는 순간 줄어드는 가치 ${r['lost_at_build']:,.0f}")
     for key, label in (("base", "기본"), ("low", "비관")):
         s = r[key]

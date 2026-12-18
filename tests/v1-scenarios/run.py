@@ -14,6 +14,7 @@ CHECKS = {
     "F-listing-expired-in-delay": ["만료", "다시", "delay"],
     "G-no-candidate-passes": ["부족액", "비관"],
     "G2-all-fail-recovery": ["부족액", "짓지 않"],
+    "M-marketing": ["마케팅", "한 번에 하나", "총괄"],
     "L-conditional-sell": ["유지비", "퇴직금", "데이터"],
     "K-debate": ["2번", "70%", "안 한다"],
     "J-blind-search": ["get_market", "get_labor_market", "행동력"],
