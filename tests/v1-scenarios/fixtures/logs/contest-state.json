@@ -1,0 +1,95 @@
+{
+  "_note": "본대회 시작 시 logs/contest-state.json 으로 복사해 쓴다. 점검마다 갱신한다. 대화가 요약돼도 이 파일을 읽으면 이어 갈 수 있어야 한다.",
+  "company": {
+    "name": "모의회사",
+    "id": 0
+  },
+  "start": {
+    "clock": null,
+    "gameDay": null,
+    "companyValue": null,
+    "cash": null
+  },
+  "lastCheck": {
+    "clock": "11:38",
+    "gameDay": 752,
+    "note": "이상 없음"
+  },
+  "settlement": {
+    "currentDay": 752,
+    "lastProcessedDay": 752,
+    "lagDays": 0,
+    "mode": "normal"
+  },
+  "safetyLine": {
+    "floor": 1500000,
+    "monthlySettlementEstimate": null,
+    "accruedTax": null,
+    "total": null
+  },
+  "listings": [
+    {
+      "listingId": 881,
+      "item": "코코아",
+      "qty": 600,
+      "price": 1275,
+      "postedDay": 752
+    }
+  ],
+  "tests": [
+    {
+      "name": "편의점 가격 +10% 5일 시험",
+      "baseline": "하루 순이익 -265, 매출 2360",
+      "passRule": "5일 평균 순이익 0 초과이고 판매량이 줄지 않으면 유지",
+      "revertTo": "원래 가격",
+      "judgeAtDay": 760,
+      "status": "running"
+    },
+    {
+      "name": "성형외과 의사 7->6명 5일 시험",
+      "baseline": "하루 순이익 7909",
+      "passRule": "이익이 7909보다 높고 환자를 안 놓치면 유지",
+      "revertTo": "7명",
+      "judgeAtDay": 790,
+      "status": "running"
+    }
+  ],
+  "builds": [
+    {
+      "buildingId": 2101,
+      "type": "대형 닭 목장",
+      "paid": 3650000,
+      "builtDay": 735,
+      "judgeAtDay": 825,
+      "killRule": "가동 90일 뒤 30일 평균 하루 순이익 4000 미만이면 재검토"
+    }
+  ],
+  "events": {
+    "lastSeenId": "674-pear",
+    "file": "logs/contest-events.md"
+  },
+  "schedule": {
+    "slowBuildCutoff": "14:00",
+    "allBuildCutoff": "15:30",
+    "confirmAt": "16:30",
+    "freezeAt": "16:50",
+    "endAt": "17:00"
+  },
+  "findings": [],
+  "usage": {
+    "samples": [
+      {
+        "clock": "11:38",
+        "fiveHourPct": 41,
+        "weeklyPct": null,
+        "readable": true,
+        "note": null
+      }
+    ],
+    "subagentCalls": {
+      "sonnet": 0,
+      "haiku": 0
+    },
+    "finalReport": null
+  }
+}

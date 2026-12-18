@@ -41,3 +41,5 @@ $t = Read-Host 'token'; claude mcp add --scope user --transport http agentgame "
 ## 본대회 에이전트 v1
 
 [agent-v1/](agent-v1/00-system-prompt.md): 본대회용 총괄 에이전트 설계. 시스템 프롬프트(00), 15분 루프(01), 판단 표(02), 장애 대응표(03), 시작 문구(START), 상태 파일 틀(state.template.json), 부록(appendix). 기존 docs/06·07은 v0로 부록에서 참조한다.
+
+시험과 도구: [tests/v1-scenarios/](tests/v1-scenarios/README.md)(게임 없이 도는 시나리오 회귀 시험), tools/state_check.py(상태 파일 점검), tools/usage_report.py(토큰 집계).

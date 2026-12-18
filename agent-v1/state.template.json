@@ -83,5 +83,17 @@
       "haiku": 0
     },
     "finalReport": null
+  },
+  "inventory": {
+    "warehousePct": null,
+    "items": [
+      {
+        "item": null,
+        "qty": null,
+        "typicalQty": null,
+        "shelfLifeDaysLeft": null
+      }
+    ],
+    "note": "평소 범위(typicalQty)는 첫 점검에서 조회한 값으로 정하고 이후 비교한다"
   }
 }
