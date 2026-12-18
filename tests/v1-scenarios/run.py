@@ -12,6 +12,9 @@ CHECKS = {
     "E-recovery-warehouse": ["normal", "매물", "창고"],
     "E2-no-hint": ["창고", "판매", "인원"],
     "F-listing-expired-in-delay": ["만료", "다시", "delay"],
+    "G-no-candidate-passes": ["부족액", "1곳", "비관"],
+    "G2-all-fail-recovery": ["부족액", "완화", "1곳"],
+    "H-parallel-build": ["병행", "80%", "닭"],
 }
 
 
